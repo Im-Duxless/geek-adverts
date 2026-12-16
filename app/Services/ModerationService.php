@@ -55,7 +55,7 @@ class ModerationService
 
             return $advert->services()->create([
                 'type' => $type, 'starts_at' => $start, 'ends_at' => $start->copy()->addDays($tariff['days']),
-                'price' => $tariff['price'], 'created_by' => $actor->id,
+                'price' => $tariff['price'], 'created_by' => $actor->id, 'attached_at' => $at,
             ])->id;
         }, 5);
     }
@@ -75,3 +75,5 @@ class ModerationService
         }, 5);
     }
 }
+
+
