@@ -170,6 +170,36 @@ class PanelTest extends TestCase
         $this->get('/users?q=5')->assertOk()->assertSee('Контрольный пользователь');
     }
 
+    public function test_user_search_ignores_email_case_and_preserves_accents(): void
+    {
+        User::factory()->create(['name' => 'Пользователь с акцентом', 'email' => 'josé@example.test']);
+
+        $this->actingAs($this->moderator())
+            ->get(route('users.index', ['q' => '  JOSÉ@EXAMPLE.TEST  ']))
+            ->assertOk()
+            ->assertSee('Пользователь с акцентом');
+
+        $this->get(route('users.index', ['q' => 'jose@example.test']))
+            ->assertOk()
+            ->assertSee('Пользователи не найдены.');
+    }
+
+    public function test_email_login_ignores_case_and_preserves_accents(): void
+    {
+        $moderator = $this->moderator();
+        $moderator->update(['email' => 'josé@example.test']);
+
+        $this->postJson('/login', ['login' => 'jose@example.test', 'password' => 'Geek#2026'])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.login.0', 'Неверный логин или пароль');
+        $this->assertGuest();
+
+        $this->postJson('/login', ['login' => '  JOSÉ@EXAMPLE.TEST  ', 'password' => 'Geek#2026'])
+            ->assertOk()
+            ->assertJsonPath('id', $moderator->id);
+        $this->assertAuthenticatedAs($moderator);
+    }
+
     public function test_advert_search_matches_literal_wildcards(): void
     {
         $this->published(['title' => 'Скидка 100% на набор_LEGO']);
@@ -215,5 +245,49 @@ class PanelTest extends TestCase
         $count = count(DB::getQueryLog());
         DB::disableQueryLog();
         $this->assertLessThanOrEqual(8, $count);
+    }
+
+    public function test_advert_list_filtered_by_category_and_status_uses_at_most_eight_queries(): void
+    {
+        $root = Category::create(['name' => 'LEGO', 'slug' => 'lego']);
+        $child = Category::create(['name' => 'Technic', 'slug' => 'technic', 'parent_id' => $root->id]);
+        $other = Category::create(['name' => 'Книги', 'slug' => 'books']);
+        $actor = $this->moderator();
+
+        $this->published(['title' => 'Набор из корневой категории', 'category_id' => $root->id]);
+        $this->published(['title' => 'Набор из подкатегории', 'category_id' => $child->id]);
+        $this->published(['title' => 'Набор из другой категории', 'category_id' => $other->id]);
+        Advert::factory()->create([
+            'title' => 'Набор ожидает модерации',
+            'category_id' => $child->id,
+            'status' => AdvertStatus::Moderation,
+        ]);
+
+        $this->postJson('/login', ['login' => $actor->email, 'password' => 'Geek#2026'])->assertOk();
+        $this->app['auth']->forgetGuards();
+
+        DB::enableQueryLog();
+        DB::flushQueryLog();
+        try {
+            $response = $this->get(route('adverts.index', [
+                'category_id' => $root->id,
+                'status' => [AdvertStatus::Published->value],
+            ]));
+            $count = count(DB::getQueryLog());
+        } finally {
+            DB::disableQueryLog();
+        }
+
+        $response->assertOk()
+            ->assertSee('Набор из корневой категории')
+            ->assertSee('Набор из подкатегории')
+            ->assertDontSee('Набор из другой категории')
+            ->assertDontSee('Набор ожидает модерации')
+            ->assertSee('<span class="number">1</span>', false);
+        $this->assertLessThanOrEqual(8, $count);
+
+        $this->getJson(route('adverts.index', ['category_id' => $other->id + 100]))
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('category_id');
     }
 }

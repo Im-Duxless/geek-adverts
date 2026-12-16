@@ -14,7 +14,7 @@
         <nav aria-label="Главное меню">
             <a @class(['current' => request()->routeIs('home')]) href="{{ route('home') }}">Главная</a>
             <a @class(['current' => request()->routeIs('adverts.*')]) href="{{ route('adverts.index') }}">Объявления
-                <span class="number">{{ $statuses[\App\Enums\AdvertStatus::Moderation->value] ?? \App\Models\Advert::where('status', \App\Enums\AdvertStatus::Moderation)->count() }}</span>
+                <span class="number">{{ $moderationCount ?? $statuses[\App\Enums\AdvertStatus::Moderation->value] ?? \App\Models\Advert::where('status', \App\Enums\AdvertStatus::Moderation)->count() }}</span>
             </a>
             <a @class(['current' => request()->routeIs('categories.*')]) href="{{ route('categories.index') }}">Категории</a>
             <a @class(['current' => request()->routeIs('users.*')]) href="{{ route('users.index') }}">Пользователи</a>

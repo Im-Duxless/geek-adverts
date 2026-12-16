@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\AdvertStatus;
 use App\Enums\ServiceType;
 use App\Http\Requests\AdvertFilterRequest;
 use App\Http\Requests\AttachServiceRequest;
@@ -24,7 +25,10 @@ class AdvertController
             'author', 'firstPhoto', 'services' => fn ($services) => $services->active($at),
         ]);
         $adverts = $search->ordered($query, $filters)->paginate(20)->withQueryString();
-        $categories = Category::orderBy('name')->get()->keyBy('id');
+        $categories = Category::select('categories.*')
+            ->selectSub(Advert::where('status', AdvertStatus::Moderation)->selectRaw('COUNT(*)'), 'moderation_count')
+            ->orderBy('name')->get()->keyBy('id');
+        $moderationCount = (int) $categories->first()?->moderation_count;
         foreach ($categories as $category) {
             $category->setRelation('parent', $categories->get($category->parent_id));
         }
@@ -32,7 +36,7 @@ class AdvertController
             $advert->setRelation('category', $categories->get($advert->category_id));
         }
 
-        return view('adverts.index', compact('adverts', 'categories', 'filters'));
+        return view('adverts.index', compact('adverts', 'categories', 'filters', 'moderationCount'));
     }
 
     public function show(Advert $advert)
