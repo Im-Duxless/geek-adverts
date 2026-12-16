@@ -120,36 +120,6 @@
               }
             }
           ]
-        },
-        {
-          "name": "Выход",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "X-CSRF-TOKEN",
-                "value": "{{csrfToken}}"
-              }
-            ],
-            "url": "{{baseUrl}}/logout"
-          },
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
-                  "if (pm.response.code === 204) {",
-                  "}"
-                ]
-              }
-            }
-          ]
         }
       ]
     },
@@ -167,7 +137,19 @@
               }
             ],
             "url": "{{baseUrl}}/"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Страница панели\", () => pm.expect(pm.response.text()).to.include(\"Гик-барахолка\"));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Категории",
@@ -180,7 +162,19 @@
               }
             ],
             "url": "{{baseUrl}}/categories"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Страница панели\", () => pm.expect(pm.response.text()).to.include(\"Гик-барахолка\"));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Поиск пользователя по ID",
@@ -193,7 +187,19 @@
               }
             ],
             "url": "{{baseUrl}}/users?q={{userId}}"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Страница панели\", () => pm.expect(pm.response.text()).to.include(\"Гик-барахолка\"));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Карточка пользователя",
@@ -206,7 +212,19 @@
               }
             ],
             "url": "{{baseUrl}}/users/{{userId}}"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Страница панели\", () => pm.expect(pm.response.text()).to.include(\"Гик-барахолка\"));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Поиск объявления по буквальному 100%",
@@ -219,7 +237,19 @@
               }
             ],
             "url": "{{baseUrl}}/adverts?q=100%25"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Страница панели\", () => pm.expect(pm.response.text()).to.include(\"Гик-барахолка\"));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Карточка объявления",
@@ -232,7 +262,19 @@
               }
             ],
             "url": "{{baseUrl}}/adverts/{{advertId}}"
-          }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Страница панели\", () => pm.expect(pm.response.text()).to.include(\"Гик-барахолка\"));"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "CSV с фильтром и сортировкой",
@@ -533,6 +575,41 @@
               }
             ],
             "url": "{{baseUrl}}/adverts/{{advertId}}/services/{{serviceId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "if (pm.response.code === 204) {",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Завершение",
+      "item": [
+        {
+          "name": "Выход",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-CSRF-TOKEN",
+                "value": "{{csrfToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/logout"
           },
           "event": [
             {
