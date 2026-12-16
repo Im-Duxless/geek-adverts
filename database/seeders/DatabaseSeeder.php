@@ -60,7 +60,11 @@ class DatabaseSeeder extends Seeder
             'user_id' => $user->id, 'category_id' => $declined->id, 'status' => AdvertStatus::Declined,
             'published_at' => null,
         ]);
-        foreach (range(1, 10) as $batch) {
+        Advert::factory()->create([
+            'user_id' => $user->id, 'category_id' => $technic->id, 'status' => AdvertStatus::Moderation,
+            'title' => 'Настольная игра на модерации', 'published_at' => null,
+        ]);
+        for ($batch = 0; $batch < 10; $batch++) {
             $rows = Advert::factory()->count(100)->make([
                 'category_id' => fn () => fake()->randomElement($categoryIds),
                 'user_id' => fn () => fake()->randomElement($authors),
@@ -105,3 +109,4 @@ class DatabaseSeeder extends Seeder
         ]);
     }
 }
+
