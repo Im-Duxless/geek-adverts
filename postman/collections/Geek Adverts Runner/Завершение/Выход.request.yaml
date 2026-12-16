@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/logout"
+method: POST
+headers:
+  Accept: application/json
+  X-CSRF-TOKEN: "{{csrfToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 204", () => pm.response.to.have.status(204));
+      if (pm.response.code === 204) {
+      }
+    language: text/javascript
+order: 1000

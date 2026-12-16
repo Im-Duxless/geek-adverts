@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/adverts?status%5B%5D=moderation"
+method: GET
+headers:
+  Accept: text/html
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      const advert = pm.response.text().match(/href="[^"]*\/adverts\/(\d+)"/);
+      pm.test("Найдено объявление на модерации", () => pm.expect(advert).to.not.equal(null));
+      if (advert) {
+          pm.collectionVariables.set("moderationId", advert[1]);
+      }
+    language: text/javascript
+order: 500

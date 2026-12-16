@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/categories"
+method: POST
+headers:
+  Accept: application/json
+  X-CSRF-TOKEN: "{{csrfToken}}"
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Проверка Postman {{$timestamp}}",
+      "parent_id": null
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 201", () => pm.response.to.have.status(201));
+      if (pm.response.code === 201) {
+          pm.collectionVariables.set("categoryId", pm.response.json().id);
+      }
+    language: text/javascript
+order: 1000

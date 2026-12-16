@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/adverts/{{advertId}}"
+method: GET
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      pm.test("Страница панели", () => pm.expect(pm.response.text()).to.include("Гик-барахолка"));
+    language: text/javascript
+order: 6000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/users?q={{userId}}"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  q: "{{userId}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200", () => pm.response.to.have.status(200));
+      pm.test("Страница панели", () => pm.expect(pm.response.text()).to.include("Гик-барахолка"));
+    language: text/javascript
+order: 3000

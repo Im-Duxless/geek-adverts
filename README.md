@@ -26,6 +26,12 @@
 
 Классы Form Request лежат в `app/Http/Requests`. Коллекция `postman/Geek-Adverts.postman_collection.json` импортируется в Postman. Запустите «CSRF», затем «Вход» и оставьте cookie сессии включёнными. Ответ на вход обновляет CSRF-токен в переменных коллекции. Мутации категорий и услуг используют ID из предыдущих ответов. Для последовательности статусов задайте `moderationId` объявления со статусом `moderation`.
 
+### Настольный Collection Runner
+
+В Postman откройте workspace `geek-adverts.test` в Local mode → Local Items → `Geek Adverts Runner` → Run. Выберите Functional → Local и оставьте cookies доступными в течение прогона. Исходники Runner находятся в `postman/collections/Geek Adverts Runner`.
+
+Коллекция обращается к `http://127.0.0.1:8176` и работает с отдельной базой `geek_adverts_runner`. На этом ПК для запуска есть `postman/START-RUNNER.cmd`. Если переносите проект на другой ПК, создайте пустую базу `geek_adverts_runner` и выдайте пользователю проекта права на неё, включая временные таблицы, прежде чем запускать этот файл. Команда запуска пересоздаёт только эту базу. Пока сервер работает, повторный прогон берёт следующее объявление на модерации.
+
 ## Данные и проверка
 
 `database/DB_DUMP.sql` содержит данные после обычного сида. `database/ERD.png` показывает связи таблиц приложения. Миграции используют RESTRICT для пользователей, на которых ссылаются записи, и для категорий с объявлениями или дочерними категориями. Зависимые от объявления фото, услуги и статусы удаляются CASCADE.
@@ -39,5 +45,3 @@ EXPLAIN SELECT * FROM adverts
 WHERE status = 'published' AND category_id = 2
 ORDER BY created_at DESC, id DESC LIMIT 20;
 ```
-
-

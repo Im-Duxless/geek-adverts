@@ -1,0 +1,13 @@
+$kind: collection
+description: Проверка варианта 6 на отдельной базе. Запустите postman/START-RUNNER.cmd перед первым прогоном. В Collection Runner выберите Functional → Local. Cookie сессии должны быть доступны запросам в течение прогона.
+variables:
+  baseUrl: http://127.0.0.1:8176
+  login: moderator@geek.test
+  password: Geek#2026
+  csrfToken: ""
+  advertId: "1"
+  moderationId: ""
+  userId: "5"
+  categoryId: ""
+  serviceId: ""
+  reasonId: "1"
