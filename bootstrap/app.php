@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (ValidationException $exception, Request $request) {
-            if (!$request->expectsJson() && $request->routeIs('adverts.status')) {
+            if (! $request->expectsJson() && $request->routeIs('adverts.status')) {
                 return response()->view('errors.transition', [
                     'messages' => $exception->validator->errors()->all(),
                     'advert' => $request->route('advert'),

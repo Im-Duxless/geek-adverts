@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Enums\AdvertStatus;
@@ -26,7 +27,7 @@ class UserController
                 }
             });
         }
-        if (!empty($filters['direction'])) {
+        if (! empty($filters['direction'])) {
             $query->orderBy('published', $filters['direction']);
         }
         $users = $query->orderBy('id')->paginate(20)->withQueryString();
@@ -38,6 +39,7 @@ class UserController
     {
         $counts = $user->adverts()->selectRaw('status, COUNT(*) AS total')->groupBy('status')->pluck('total', 'status');
         $adverts = $user->adverts()->latest()->orderByDesc('id')->paginate(20);
+
         return view('users.show', compact('user', 'counts', 'adverts'));
     }
 }

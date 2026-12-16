@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Enums\ServiceType;
@@ -49,18 +50,21 @@ class AdvertController
     public function status(StatusRequest $request, Advert $advert, ModerationService $service)
     {
         $service->changeStatus($advert, $request->user(), $request->validated());
+
         return $request->expectsJson() ? response()->noContent() : $this->detail($advert, 'Статус изменён.');
     }
 
     public function attach(AttachServiceRequest $request, Advert $advert, ModerationService $service)
     {
         $id = $service->attach($advert, $request->user(), ServiceType::from($request->validated('type')));
+
         return $request->expectsJson() ? response()->json(['id' => $id], 201) : $this->detail($advert, 'Услуга подключена.');
     }
 
     public function disable(Request $request, Advert $advert, int $serviceId, ModerationService $service)
     {
         $service->disable($advert, $request->user(), $serviceId);
+
         return $request->expectsJson() ? response()->noContent() : $this->detail($advert, 'Услуга отключена.');
     }
 
@@ -74,4 +78,3 @@ class AdvertController
         return redirect()->route('adverts.show', $advert)->with('notice', $message);
     }
 }
-

@@ -1,4 +1,5 @@
 <?php
+
 namespace Database\Factories;
 
 use App\Enums\Role;
@@ -8,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 class UserFactory extends Factory
 {
     protected static ?string $password = null;
+
     public function definition(): array
     {
         return [

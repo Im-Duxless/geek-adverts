@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
@@ -12,5 +13,9 @@ class CategoryRequest extends FormRequest
             'parent_id' => ['nullable', 'integer', 'exists:categories,id'],
         ];
     }
-    public function attributes(): array { return ['name' => 'название', 'parent_id' => 'родительская категория']; }
+
+    public function attributes(): array
+    {
+        return ['name' => 'название', 'parent_id' => 'родительская категория'];
+    }
 }

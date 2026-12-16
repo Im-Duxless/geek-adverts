@@ -1,4 +1,5 @@
 <?php
+
 namespace Database\Seeders;
 
 use App\Enums\AdvertStatus;
@@ -9,8 +10,8 @@ use App\Models\AdvertService;
 use App\Models\Category;
 use App\Models\DeclineReason;
 use App\Models\User;
-use Database\Factories\AdvertFactory;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -30,10 +31,10 @@ class DatabaseSeeder extends Seeder
         $categoryIds = [];
         $technic = null;
         foreach ($tree as $branch => $children) {
-            $parent = Category::create(['name' => $branch, 'slug' => \Illuminate\Support\Str::slug($branch)]);
+            $parent = Category::create(['name' => $branch, 'slug' => Str::slug($branch)]);
             $categoryIds[] = $parent->id;
             foreach ($children as $name) {
-                $slug = \Illuminate\Support\Str::slug($name);
+                $slug = Str::slug($name);
                 $child = Category::create(['name' => $name, 'slug' => Category::where('slug', $slug)->exists() ? $slug.'-2' : $slug, 'parent_id' => $parent->id]);
                 $categoryIds[] = $child->id;
                 if ($name === 'Technic') {
@@ -70,6 +71,7 @@ class DatabaseSeeder extends Seeder
                 'user_id' => fn () => fake()->randomElement($authors),
             ])->map(function (Advert $advert) {
                 $row = $advert->getAttributes();
+
                 return $row;
             })->all();
             Advert::insert($rows);
@@ -109,4 +111,3 @@ class DatabaseSeeder extends Seeder
         ]);
     }
 }
-

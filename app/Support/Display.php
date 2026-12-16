@@ -9,10 +9,11 @@ final class Display
 {
     public static function normalizePhone(string $value): ?string
     {
-        if (!preg_match('/^[+0-9\s().-]+$/u', $value)) {
+        if (! preg_match('/^[+0-9\s().-]+$/u', $value)) {
             return null;
         }
         $digits = preg_replace('/\D/', '', $value);
+
         return match (true) {
             strlen($digits) === 10 => '7'.$digits,
             (bool) preg_match('/^[78][0-9]{10}$/', $digits) => '7'.substr($digits, 1),

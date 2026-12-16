@@ -1,10 +1,12 @@
 <?php
+
 namespace Database\Factories;
 
 use App\Enums\AdvertStatus;
 use App\Models\Category;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Carbon;
 
 class AdvertFactory extends Factory
 {
@@ -16,14 +18,15 @@ class AdvertFactory extends Factory
         ];
     }
 
-    public function sample(\Illuminate\Support\Carbon $created): array
+    public function sample(Carbon $created): array
     {
         $status = fake()->randomElement(AdvertStatus::cases());
         $title = fake()->randomElement(['Набор LEGO', 'Настольная игра', 'Коллекционное издание', 'Комикс', 'Фигурка', 'Пазл', 'Книга', 'Сувенир']);
         $series = fake()->randomElement(['из личной коллекции', 'в оригинальной коробке', 'подарочное издание', 'в отличном состоянии', 'редкая серия']);
+
         return [
             'title' => $title.' · '.$series,
-            'body' => "Аккуратно храню, комплект проверен. Могу прислать дополнительные фото. Самовывоз или доставка по договорённости.",
+            'body' => 'Аккуратно храню, комплект проверен. Могу прислать дополнительные фото. Самовывоз или доставка по договорённости.',
             'price' => fake()->numberBetween(100, 30000),
             'views' => fake()->numberBetween(0, 1500),
             'status' => $status,

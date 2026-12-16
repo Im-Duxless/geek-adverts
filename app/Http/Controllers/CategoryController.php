@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Enums\AdvertStatus;
@@ -23,7 +24,7 @@ class CategoryController
 
     public function create()
     {
-        return $this->form(new Category());
+        return $this->form(new Category);
     }
 
     public function edit(Category $category)
@@ -56,6 +57,7 @@ class CategoryController
     {
         $parents = Category::whereNull('parent_id')->when($category->exists, fn ($query) => $query->whereKeyNot($category->id))
             ->orderBy('name')->get();
+
         return view('categories.form', compact('category', 'parents'));
     }
 

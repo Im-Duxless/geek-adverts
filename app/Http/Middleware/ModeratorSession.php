@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -19,6 +20,7 @@ class ModeratorSession
             $request->session()->invalidate();
             $request->session()->regenerateToken();
         }
+
         return $request->expectsJson()
             ? response()->json(['message' => 'Требуется вход модератора.'], 401)
             : redirect()->route('login');

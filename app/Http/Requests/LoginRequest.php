@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Requests;
 
 use App\Support\Display;
@@ -22,6 +23,7 @@ class LoginRequest extends FormRequest
     {
         $login = mb_strtolower(trim($this->validated('login')));
         $phone = Display::normalizePhone($login);
+
         return $phone ? ['phone', $phone] : ['email', $login];
     }
 }

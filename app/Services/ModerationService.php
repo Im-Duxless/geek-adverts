@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use App\Enums\AdvertStatus;
@@ -19,7 +20,7 @@ class ModerationService
             if ($before->value !== $data['expected_status']) {
                 throw ValidationException::withMessages(['status' => 'Статус объявления уже изменён другим модератором']);
             }
-            if (!in_array($target, $before->targets(), true)) {
+            if (! in_array($target, $before->targets(), true)) {
                 throw ValidationException::withMessages(['status' => 'Этот переход статуса недоступен.']);
             }
 
@@ -75,5 +76,3 @@ class ModerationService
         }, 5);
     }
 }
-
-

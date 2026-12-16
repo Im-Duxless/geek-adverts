@@ -1,4 +1,5 @@
 <?php
+
 namespace Tests\Feature;
 
 use App\Enums\AdvertStatus;
@@ -17,6 +18,14 @@ use Tests\TestCase;
 class PanelTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function beforeRefreshingDatabase(): void
+    {
+        $connection = DB::connection();
+        if ($connection->getDriverName() !== 'mysql' || $connection->getDatabaseName() !== 'geek_adverts_test') {
+            throw new \RuntimeException('Тесты требуют отдельную базу geek_adverts_test.');
+        }
+    }
 
     private function moderator(): User
     {

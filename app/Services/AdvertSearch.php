@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use App\Models\Advert;
@@ -12,7 +13,7 @@ class AdvertSearch
     {
         $query = Advert::query();
         $at ??= now();
-        if (!empty($filters['status'])) {
+        if (! empty($filters['status'])) {
             $query->whereIn('status', $filters['status']);
         }
         if ($id = $filters['category_id'] ?? null) {
@@ -26,13 +27,13 @@ class AdvertSearch
             }
         }
         $tz = config('geek.timezone');
-        if (!empty($filters['date_from'])) {
+        if (! empty($filters['date_from'])) {
             $query->where('created_at', '>=', Carbon::parse($filters['date_from'], $tz)->utc());
         }
-        if (!empty($filters['date_to'])) {
+        if (! empty($filters['date_to'])) {
             $query->where('created_at', '<', Carbon::parse($filters['date_to'], $tz)->addDay()->utc());
         }
-        if (!empty($filters['active'])) {
+        if (! empty($filters['active'])) {
             $query->whereHas('services', fn ($services) => $services->active($at));
         }
 
@@ -59,6 +60,7 @@ class AdvertSearch
     public function ordered(Builder $query, array $filters): Builder
     {
         [$column, $direction] = $this->ordering($filters);
+
         return $query->orderBy($column, $direction)->orderBy('id', $direction);
     }
 }

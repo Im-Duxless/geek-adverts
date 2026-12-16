@@ -1,4 +1,5 @@
 <?php
+
 return [
     'timezone' => 'Asia/Almaty',
     'login_attempts' => 3,

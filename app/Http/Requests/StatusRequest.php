@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Requests;
 
 use App\Enums\AdvertStatus;
@@ -28,7 +29,7 @@ class StatusRequest extends FormRequest
             if ($validator->errors()->isNotEmpty() || $this->input('status') !== AdvertStatus::Declined->value) {
                 return;
             }
-            if (DeclineReason::find($this->integer('decline_reason_id'))?->requires_comment && !$this->filled('comment')) {
+            if (DeclineReason::find($this->integer('decline_reason_id'))?->requires_comment && ! $this->filled('comment')) {
                 $validator->errors()->add('comment', 'Для причины «Другое» укажите комментарий.');
             }
         }];

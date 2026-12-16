@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use App\Models\Category;
@@ -13,11 +14,11 @@ class CategoryService
         return DB::transaction(function () use ($category, $data) {
             // Lock the catalog in ID order so concurrent changes preserve the tree and slug uniqueness.
             $catalog = Category::orderBy('id')->lockForUpdate()->get()->keyBy('id');
-            $category = $category ? $catalog->get($category->id) ?? abort(404) : new Category();
+            $category = $category ? $catalog->get($category->id) ?? abort(404) : new Category;
             $parentId = empty($data['parent_id']) ? null : (int) $data['parent_id'];
             $parent = $catalog->get($parentId);
 
-            if ($parentId && (!$parent || $parent->parent_id || $parentId === $category->id)) {
+            if ($parentId && (! $parent || $parent->parent_id || $parentId === $category->id)) {
                 throw ValidationException::withMessages(['parent_id' => 'Выберите корневую категорию.']);
             }
             if ($category->exists && $parentId !== $category->parent_id
@@ -31,7 +32,7 @@ class CategoryService
             }
 
             $category->fill(['name' => $data['name'], 'parent_id' => $parentId]);
-            if (!$category->exists) {
+            if (! $category->exists) {
                 $base = Str::limit(Str::slug($data['name'], '-', 'ru') ?: 'category', 125, '');
                 $taken = $catalog->pluck('slug')->flip();
                 $slug = $base;

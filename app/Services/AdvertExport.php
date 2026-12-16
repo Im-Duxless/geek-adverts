@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 use App\Models\Advert;
@@ -15,6 +16,7 @@ class AdvertExport
     {
         $at = now();
         $filename = 'export_adverts_'.Display::date($at, 'Y-m-d_H-i').'.csv';
+
         return response()->streamDownload(function () use ($filters, $actor, $at) {
             [$column, $direction] = $this->search->ordering($filters);
             $query = $this->search->query($filters, $at)->toBase()
@@ -37,7 +39,7 @@ class AdvertExport
 
                     foreach ($positions as $position) {
                         $advert = $adverts->get($position->advert_id);
-                        if (!$advert) {
+                        if (! $advert) {
                             continue;
                         }
                         $this->row($output, [

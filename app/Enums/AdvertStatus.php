@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Enums;
+
 enum AdvertStatus: string
 {
     case Moderation = 'moderation';

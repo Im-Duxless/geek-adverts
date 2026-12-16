@@ -15,7 +15,7 @@ Route::middleware('moderator')->group(function () {
     Route::get('/', DashboardController::class)->name('home');
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
     Route::resource('categories', CategoryController::class)->except('show');
-    Route::resource('users', UserController::class)->only(['index','show']);
+    Route::resource('users', UserController::class)->only(['index', 'show']);
     Route::get('/adverts', [AdvertController::class, 'index'])->name('adverts.index');
     Route::get('/adverts/export', [AdvertController::class, 'export'])->name('adverts.export');
     Route::get('/adverts/{advert}', [AdvertController::class, 'show'])->whereNumber('advert')->name('adverts.show');
